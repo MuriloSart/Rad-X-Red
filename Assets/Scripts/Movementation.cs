@@ -18,7 +18,8 @@ public class PlayerInputActions : MonoBehaviour
     public Vector2 CurrentVelocity { get; private set; }
 
     [Header("Referencias")]
-    [SerializeField]private Rigidbody2D rb = null;
+    [SerializeField]
+    private Rigidbody2D rb;
 
     [SerializeField]
     public InputActionReference input;
@@ -34,6 +35,7 @@ public class PlayerInputActions : MonoBehaviour
         input.Player.Move.performed += OnMovementPerformed;
         input.Player.Move.canceled += OnMovementCancelled;
 
+        input.Player.Attack.performed += OnAttackPerformed;
 
         input.Enable();
     }
@@ -51,7 +53,6 @@ public class PlayerInputActions : MonoBehaviour
         CurrentVelocity = value.ReadValue<Vector2>();
         CurrentVelocity.Normalize();
     }
-
 
     private void OnMovementCancelled(InputAction.CallbackContext value)
     {
